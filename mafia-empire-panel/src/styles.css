@@ -1,0 +1,182 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Oswald", "Bebas Neue", sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 10px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-blood: var(--blood);
+  --color-gold: var(--gold);
+  --color-emerald-cash: var(--emerald-cash);
+  --color-ocean: var(--ocean);
+  --color-land: var(--land);
+}
+
+:root {
+  --radius: 4px;
+
+  /* Noir mafia palette */
+  --background: oklch(0.16 0.012 50);
+  --foreground: oklch(0.94 0.01 80);
+
+  --card: oklch(0.2 0.012 50);
+  --card-foreground: oklch(0.94 0.01 80);
+
+  --popover: oklch(0.18 0.012 50);
+  --popover-foreground: oklch(0.94 0.01 80);
+
+  --primary: oklch(0.78 0.14 75);            /* gold */
+  --primary-foreground: oklch(0.18 0.012 50);
+
+  --secondary: oklch(0.26 0.015 50);
+  --secondary-foreground: oklch(0.94 0.01 80);
+
+  --muted: oklch(0.24 0.012 50);
+  --muted-foreground: oklch(0.65 0.018 60);
+
+  --accent: oklch(0.55 0.21 27);             /* blood */
+  --accent-foreground: oklch(0.97 0.01 80);
+
+  --destructive: oklch(0.58 0.24 27);
+  --destructive-foreground: oklch(0.97 0.01 80);
+
+  --border: oklch(0.3 0.015 50);
+  --input: oklch(0.28 0.015 50);
+  --ring: oklch(0.78 0.14 75);
+
+  --blood: oklch(0.55 0.22 27);
+  --gold: oklch(0.82 0.16 80);
+  --emerald-cash: oklch(0.68 0.16 155);
+  --ocean: oklch(0.22 0.025 240);
+  --land: oklch(0.3 0.015 60);
+
+  --gradient-blood: linear-gradient(135deg, oklch(0.55 0.22 27), oklch(0.38 0.18 25));
+  --gradient-gold: linear-gradient(135deg, oklch(0.85 0.16 85), oklch(0.62 0.14 70));
+  --gradient-noir: linear-gradient(180deg, oklch(0.18 0.012 50), oklch(0.12 0.012 50));
+  --shadow-blood: 0 8px 32px -8px oklch(0.55 0.22 27 / 0.5);
+  --shadow-gold: 0 0 24px -4px oklch(0.82 0.16 80 / 0.4);
+  --shadow-noir: 0 16px 48px -16px oklch(0 0 0 / 0.8);
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.35 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>");
+}
+
+.dark { color-scheme: dark; }
+
+@layer base {
+  * { border-color: var(--color-border); }
+
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background-image: var(--grain);
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 100;
+    mix-blend-mode: overlay;
+  }
+
+  h1, h2, h3, h4, .display {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+}
+
+@layer utilities {
+  .text-blood { color: var(--blood); }
+  .text-gold { color: var(--gold); }
+  .text-cash { color: var(--emerald-cash); }
+  .bg-noir { background: var(--gradient-noir); }
+  .bg-blood-gradient { background: var(--gradient-blood); }
+  .bg-gold-gradient { background: var(--gradient-gold); }
+  .shadow-blood { box-shadow: var(--shadow-blood); }
+  .shadow-gold { box-shadow: var(--shadow-gold); }
+  .shadow-noir { box-shadow: var(--shadow-noir); }
+
+  .panel {
+    background: linear-gradient(180deg, oklch(0.21 0.012 50), oklch(0.17 0.012 50));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    position: relative;
+    overflow: hidden;
+  }
+  .panel::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 0%, oklch(0.55 0.22 27 / 0.05) 100%);
+    pointer-events: none;
+  }
+  .panel-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.875rem 1.125rem;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(90deg, oklch(0.2 0.012 50), transparent);
+  }
+  .stamp {
+    border: 1.5px solid var(--blood);
+    color: var(--blood);
+    padding: 0.15rem 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    transform: rotate(-2deg);
+    display: inline-block;
+  }
+  .ticker {
+    animation: tick 40s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes tick {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .pulse-dot {
+    animation: pulse 2s ease-out infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 oklch(0.55 0.22 27 / 0.7); }
+    100% { box-shadow: 0 0 0 14px oklch(0.55 0.22 27 / 0); }
+  }
+  .scanline {
+    background-image: repeating-linear-gradient(0deg, transparent 0, transparent 2px, oklch(0 0 0 / 0.15) 2px, oklch(0 0 0 / 0.15) 3px);
+  }
+  .route-dash {
+    stroke-dasharray: 6 6;
+    animation: dash 1.5s linear infinite;
+  }
+  @keyframes dash {
+    to { stroke-dashoffset: -24; }
+  }
+}
